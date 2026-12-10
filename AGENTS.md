@@ -48,7 +48,7 @@ Common findings:
 
 ## Migration architecture
 
-- Keep treadmill-only accessories in a dedicated catalog module and compact offer view; reuse the canonical order-bump registry so cart and payment prices stay consistent without changing other checkouts.
+- Keep treadmill-only accessories in a dedicated catalog module and render all checkout order bumps through the shared compact offer view; reuse the canonical registry so eligibility and cart/payment prices stay consistent.
 
 - Keep the target TanStack runtime bootstrap and generated Cloud clients when importing source so authentication and deployment bindings remain valid.
 - Preserve source storefront, cart, checkout, admin and public callback routes; fix incompatibilities in place instead of replacing the application with simplified screens.

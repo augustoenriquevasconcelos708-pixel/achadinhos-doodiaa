@@ -3,11 +3,11 @@ import { Button } from "@/components/ui/button";
 import { currency } from "@/data/products";
 import type { useCheckoutModel } from "./checkout-model";
 
-export function TreadmillOrderBumps({ model }: { model: ReturnType<typeof useCheckoutModel> }) {
+export function CheckoutOrderBumps({ model }: { model: ReturnType<typeof useCheckoutModel> }) {
   const { checkoutOffers, items, removeItem, addOrderItem } = model;
   return (
-    <section aria-labelledby="treadmill-extras-title" className="mt-2 bg-background px-4 py-4">
-      <h2 id="treadmill-extras-title" className="flex items-center gap-2 text-[17px] font-bold">
+    <section aria-labelledby="checkout-extras-title" className="mt-2 bg-background px-4 py-4">
+      <h2 id="checkout-extras-title" className="flex items-center gap-2 text-[17px] font-bold">
         <ShoppingBag className="size-5 shrink-0 text-brand" /> Leve junto com desconto
       </h2>
       <p className="mb-3 mt-1 text-xs text-muted-foreground">Só nesta compra. Toque para adicionar ao pedido.</p>
@@ -17,7 +17,7 @@ export function TreadmillOrderBumps({ model }: { model: ReturnType<typeof useChe
           const discount = Math.max(0, Math.round((1 - offer.price / offer.originalPrice) * 100));
           const description = offer.description ?? (offer.kind === "warranty"
             ? "Quebrou? A gente troca ou conserta grátis por 12 meses + cobertura contra danos."
-            : "Complemente seus treinos com a bicicleta spinning com monitor.");
+            : offer.productId === "ref-20450" ? "Complemente seus treinos com a bicicleta spinning com monitor." : undefined);
           return (
             <Button key={offer.id} type="button" variant="ghost" aria-pressed={selected}
               aria-label={`${selected ? "Remover" : "Adicionar"} ${offer.title}`}
@@ -26,7 +26,7 @@ export function TreadmillOrderBumps({ model }: { model: ReturnType<typeof useChe
               <img src={offer.image} alt={offer.title} className="size-16 object-contain" draggable={false} />
               <span className="block min-w-0">
                 <span className="block pr-7 text-[13px] font-bold leading-snug text-foreground">{offer.title}</span>
-                <span className="mt-1 block text-[11px] font-normal leading-relaxed text-muted-foreground">{description}</span>
+                {description && <span className="mt-1 block text-[11px] font-normal leading-relaxed text-muted-foreground">{description}</span>}
                 <span className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1">
                   {discount > 0 && <span className="text-[10px] font-normal text-muted-foreground line-through">{currency(offer.originalPrice)}</span>}
                   <span className="text-[15px] font-bold text-brand">+ {currency(offer.price)}</span>

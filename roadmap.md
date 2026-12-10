@@ -33,3 +33,6 @@
 - [x] Ofertas do pedido: foto nova da garantia estendida (enviada pelo usuário) e frigobar no lugar do ar-condicionado 9000 BTUs.
 
 - [x] Checkout da esteira: adicionar os quatro produtos do print e ajustar as ofertas em tamanho compacto, mantendo garantia e spinning.
+
+- [x] Esteira: trocar a foto da terceira avaliação pela imagem enviada.
+- [x] Aplicar o visual compacto dos adicionais da esteira aos demais produtos, sem alterar ofertas ou preços.
