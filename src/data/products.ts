@@ -256,7 +256,12 @@ export function orderBumpsForItems(items: readonly { id: string }[]) {
   const bumpIds = new Set(orderBumps.map((offer) => offer.id));
   const mainProductIds = new Set(items.filter((item) => !bumpIds.has(item.id)).flatMap((item) => [item.id, item.id.replace(/-\d+$/, "")]));
   if (mainProductIds.has("ref-20457")) return orderBumps.filter((offer) => offer.onlyForProductId === "ref-20457");
-  if (mainProductIds.has("ref-20455")) return orderBumps.filter((offer) => offer.onlyForProductId === "ref-20455" || offer.kind === "warranty" || offer.productId === "ref-20450");
+  if (mainProductIds.has("ref-20455")) {
+    // Warranty first, spinning bike second, then the treadmill accessories.
+    const rank = (offer: OrderBump) => offer.kind === "warranty" ? 0 : offer.productId === "ref-20450" ? 1 : 2;
+    return orderBumps.filter((offer) => offer.onlyForProductId === "ref-20455" || offer.kind === "warranty" || offer.productId === "ref-20450")
+      .toSorted((a, b) => rank(a) - rank(b));
+  }
   return orderBumps.filter((offer) => !offer.onlyForProductId && !mainProductIds.has(offer.productId));
 }
 

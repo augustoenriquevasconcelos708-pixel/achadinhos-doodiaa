@@ -54,6 +54,7 @@ describe("order bumps do checkout", () => {
 
   it("não oferece novamente o produto principal, mas mantém um bump adicionado visível", () => {
     assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }]).length, 6);
+    assert.deepEqual(orderBumpsForItems([{ id: "ref-20455-0" }]).slice(0, 2).map(item => item.productId), ["garantia-estendida-12-meses", "ref-20450"]);
     assert.deepEqual(orderBumpsForItems([{ id: "ref-20450-0" }]).map(item => item.productId), ["garantia-estendida-12-meses", "ref-frigobar-mondial-73l", "ref-20449"]);
     assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }, { id: "order-bump-ref-20450" }]).length, 6);
   });
@@ -74,11 +75,11 @@ describe("order bumps do checkout", () => {
   it("oferece os quatro acessórios do print com os mesmos preços para a esteira", () => {
     for (const id of ["ref-20455", "ref-20455-0"]) {
       const offers = orderBumpsForItems([{ id }]);
-      assert.deepEqual(offers.slice(0, 4).map(({ price, originalPrice }) => ({ price, originalPrice })), [
+      assert.deepEqual(offers.slice(2).map(({ price, originalPrice }) => ({ price, originalPrice })), [
         { price: 79.9, originalPrice: 129.9 }, { price: 39.9, originalPrice: 69.9 },
         { price: 34.9, originalPrice: 59.9 }, { price: 24.9, originalPrice: 39.9 },
       ]);
-      assert.deepEqual(offers.slice(4).map(item => item.productId), ["garantia-estendida-12-meses", "ref-20450"]);
+      assert.deepEqual(offers.slice(0, 2).map(item => item.productId), ["garantia-estendida-12-meses", "ref-20450"]);
     }
   });
   it("cobra os preços do print e restringe os acessórios à compra da esteira", () => {
