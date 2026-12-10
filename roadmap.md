@@ -53,3 +53,9 @@
 - [ ] Editor da loja: "Publicar alterações" guarda a versão, mas a loja no ar não lê esse conteúdo — aguardando decisão do usuário.
 - [ ] Nenhuma plataforma de Pix, rastreio ou pixel tem chaves configuradas — aguardando credenciais do usuário.
 
+# Vantra
+- [x] Rastreador com a chave desta loja em todas as páginas da loja, funil e checkout.
+- [x] Links internos mantêm os parâmetros do anúncio até o checkout e as ofertas.
+- [x] Vendas entram na fila da Vantra (pendente, paga, cancelada, reembolsada) a partir do pedido salvo; endereço de envio guardado como segredo; reenvio automático a cada 5 minutos.
+- [x] Qualquer produto principal é "front"; compra extra depois de um principal pago é "additional".
+- [ ] PIX de teste de ponta a ponta — aguardando uma plataforma de Pix configurada no painel e a publicação.

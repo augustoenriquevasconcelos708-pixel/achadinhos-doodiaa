@@ -279,7 +279,7 @@ export function PixTikTokScreen({
       <div className="absolute inset-x-0 top-0 h-[360px] bg-[image:var(--tts-header-gradient)]" />
       <div className="relative mx-auto flex min-h-screen max-w-md flex-col px-4 pb-6">
         <header className="relative flex h-14 items-center justify-center">
-          <Link to="/loja" aria-label="Voltar" className="absolute left-0 grid h-10 w-10 place-items-center">
+          <Link to="/loja" search={(prev) => prev} aria-label="Voltar" className="absolute left-0 grid h-10 w-10 place-items-center">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
           </Link>
           <h1 className="text-[17px] font-bold">Código do pagamento</h1>

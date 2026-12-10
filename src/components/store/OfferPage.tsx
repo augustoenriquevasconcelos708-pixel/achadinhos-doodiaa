@@ -49,7 +49,7 @@ export function OfferPage(props: OfferPageProps) {
   if (!item) {
     return (
       <main className="grid min-h-screen place-items-center p-6 text-center">
-        <Link to="/loja" className="font-bold text-brand">Voltar à loja</Link>
+        <Link to="/loja" search={(prev) => prev} className="font-bold text-brand">Voltar à loja</Link>
       </main>
     );
   }

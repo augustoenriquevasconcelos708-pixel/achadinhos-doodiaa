@@ -114,6 +114,7 @@ if (placed && variant === "02" && !pago) {
 
           <Link
             to="/loja"
+            search={(prev) => prev}
             className="mt-2.5 block rounded-full border border-border py-3.5 text-sm font-bold"
           >
             Voltar à loja
@@ -129,7 +130,7 @@ if (placed && variant === "02" && !pago) {
       <div className="mx-auto max-w-md">
         {/* HEADER */}
         <header className="fixed left-1/2 top-0 z-40 flex h-12 w-full max-w-md -translate-x-1/2 items-center bg-background shadow-[0_1px_4px_rgba(0,0,0,.08)]">
-          <Link to="/carrinho" aria-label="Voltar" className="grid h-12 w-11 place-items-center">
+          <Link to="/carrinho" search={(prev) => prev} aria-label="Voltar" className="grid h-12 w-11 place-items-center">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 18l-6-6 6-6" />
             </svg>

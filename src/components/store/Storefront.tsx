@@ -111,7 +111,7 @@ export function Storefront() {
             <div className="flex items-center gap-4">
               <Button variant="ghost" size="icon" aria-label="Pesquisar" onClick={() => { searchRef.current?.focus(); searchRef.current?.scrollIntoView({ block: "center", behavior: "smooth" }); }}><Search className="h-5 w-5" /></Button>
               <button onClick={share} aria-label="Compartilhar"><Share2 className="h-5 w-5" /></button>
-              <Link to="/carrinho" aria-label="Sacola" className="relative">
+              <Link to="/carrinho" search={(prev) => prev} aria-label="Sacola" className="relative">
                 <ShoppingBag className="h-5 w-5" />
                 <span className="absolute -right-2 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-background">{cartCount}</span>
               </Link>
@@ -267,6 +267,7 @@ export function Storefront() {
               </div>
               <Link
                 to="/loja"
+                search={(prev) => prev}
                 onClick={() => { setPopup(false); setTab(1); }}
                 style={{
                   marginTop: 18,

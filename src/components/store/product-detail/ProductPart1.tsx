@@ -37,7 +37,7 @@ export function ProductPart1({ model }: { model: Model }) {
           <button aria-label="Compartilhar" className="p-1" onClick={() => setShareOpen(true)}>
             <Share2 className="h-5 w-5" />
           </button>
-          <Link to="/carrinho" aria-label="Carrinho" className="relative p-1">
+          <Link to="/carrinho" search={(prev) => prev} aria-label="Carrinho" className="relative p-1">
             <ShoppingCart className="h-5 w-5" />
             {count > 0 && (
               <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground">

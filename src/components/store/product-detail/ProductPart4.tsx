@@ -282,6 +282,7 @@ export function ProductPart4({ model }: { model: Model }) {
                 </div>
                 <Link
                   to="/checkout"
+                  search={(prev) => prev}
                   className="mt-3 block rounded-full bg-brand py-3 text-center text-sm font-bold text-brand-foreground"
                   onClick={() => setCartOpen(false)}
                 >

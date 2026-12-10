@@ -24,6 +24,7 @@ return (
           <div className="fixed bottom-24 left-1/2 z-40 w-full max-w-md -translate-x-1/2 px-4">
             <Link
               to="/carrinho"
+              search={(prev) => prev}
               className="flex items-center gap-2 rounded-xl bg-toast px-4 py-3 text-[13px] font-semibold text-toast-foreground shadow-lg"
             >
               <Check className="h-4 w-4 shrink-0 text-success" />

@@ -105,11 +105,12 @@ export const criarCobrancaPix = createServerFn({ method: "POST" })
     catch (error) { return { orderId: null, qrcode: null, expiresAt: null, real: false, aviso: error instanceof Error ? error.message : "Confira os dados de pagamento." }; }
     // A database unique key is the concurrency boundary, not the button state.
     const attempt = data.paymentAttempt || crypto.randomUUID();
-    const metadata = purchaseMetadata(items);
+    let metadata = purchaseMetadata(items);
     let parentTransactionId: string | null = null;
-    if (data.parentOrder && metadata.role !== "front") {
+    if (data.parentOrder) {
       const { data: parent } = await supabaseAdmin.from("pix_orders").select("charge_id,status,payment_verified_at,tracking_access_hash,purchase_role").eq("id", data.parentOrder.id).maybeSingle();
       if (parent?.status === "pago" && parent.payment_verified_at && parent.purchase_role === "front" && await trackingAccessMatches(data.parentOrder.trackingToken, parent.tracking_access_hash)) parentTransactionId = parent.charge_id;
+      if (parentTransactionId) metadata = purchaseMetadata(items, true);
     }
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify([data.sessionId, attempt, items, data.shippingFee, data.customer])));
     const key = Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, "0")).join("");
@@ -180,7 +181,9 @@ export const criarCobrancaPix = createServerFn({ method: "POST" })
         import("@/lib/pushcut.server"), import("@/lib/background-task.server"),
       ]);
       await finishNoncriticalTask((background) => notifyPushcut("gerado", { amount: amount }, background ? 3000 : 500));
-      const { deliverVantra } = await import("./vantra-delivery.server");
+      const [{ deliverVantra }, { enqueueVantra }] = await Promise.all([import("./vantra-delivery.server"), import("./vantra-outbox.server")]);
+      // The Pix is already saved: a tracking failure must never take it away from the buyer.
+      await enqueueVantra(supabaseAdmin, id, "pending").catch(() => { console.warn("Vantra pending notice not queued"); });
       // Without a background lifetime the outbox retry delivers it; never hold the Pix screen for Vantra.
       await finishNoncriticalTask(async (background) => { if (background) await deliverVantra(supabaseAdmin, process.env['VANTRA_WEBHOOK_URL'], id); });
 

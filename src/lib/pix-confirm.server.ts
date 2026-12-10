@@ -39,7 +39,8 @@ export async function confirmOrderPaid(supabaseAdmin: AdminClient, orderId: stri
   // Stable event key lets the managed service dedupe polling/webhook races.
   // A failed call can retry on reconciliation without resetting payment state.
   await finishEmail(sendPaidOrderEmail(supabaseAdmin, orderId));
-  const { deliverVantra } = await import("./vantra-delivery.server");
+  const [{ deliverVantra }, { enqueueVantra }] = await Promise.all([import("./vantra-delivery.server"), import("./vantra-outbox.server")]);
+  await enqueueVantra(supabaseAdmin, orderId, "paid").catch(() => { console.warn("Vantra paid notice not queued"); });
   await finishEmail(deliverVantra(supabaseAdmin, process.env['VANTRA_WEBHOOK_URL'], orderId));
   const { notifyExternalSale } = await import("./external-sales.server");
   await finishEmail(notifyExternalSale(claimed, order, process.env["EXTERNAL_SALES_TOKEN"]));

@@ -60,3 +60,5 @@ Common findings:
 - The admin layout checks the admin role once and shows a no-access notice instead of the pages; every admin server function still checks the role itself.
 - The store editor preview iframe takes its sandbox from `EDITOR_PREVIEW_SANDBOX`: it shows this store's own pages and needs the editor's origin to load scripts and receive the draft.
 - Store editor saves upsert the `draft` and `published` rows, so a fresh database without those rows still saves.
+- Vantra sale notices are built only by `buildVantraPayload` and queued by `enqueueVantra` from the saved order (pending when the Pix is saved, paid in `confirmOrderPaid`, cancelled in `observePayment`); gateways only supply the charge ID and verified status, so a new gateway needs no Vantra code.
+- The Vantra tracker tag loads on every page except the panel and sign-in, and in-app links pass the current query string on, so ad parameters reach the checkout and the offers.

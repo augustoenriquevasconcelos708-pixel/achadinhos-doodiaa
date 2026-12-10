@@ -26,6 +26,8 @@ export async function observePayment(client: AdminClient, orderId: string, provi
   }
   const { error: updateError } = await client.from("pix_orders").update({ status }).eq("id", orderId).neq("status", "pago");
   if (updateError) throw updateError;
+  const { enqueueVantra } = await import("./vantra-outbox.server");
+  await enqueueVantra(client, orderId, "cancelled").catch(() => { console.warn("Vantra cancelled notice not queued"); });
   const { deliverVantra } = await import("./vantra-delivery.server");
   await deliverVantra(client, process.env['VANTRA_WEBHOOK_URL'], orderId).catch(() => {});
 }
