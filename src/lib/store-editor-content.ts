@@ -1,5 +1,5 @@
 import { products as catalogProducts, type Product } from "@/data/products";
-import logoAsset from "@/assets/achadinhos-do-momento-logo.png.asset.json";
+import logoAsset from "@/assets/achadinhos-logo-circular.webp.asset.json";
 import bannerAsset from "@/assets/cartinha.png";
 
 export interface EditorBanner { id: string; title: string; imageUrl: string; link: string }

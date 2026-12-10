@@ -1,4 +1,4 @@
-import logoAsset from "@/assets/achadinhos-do-momento-logo.png.asset.json";
+import logoAsset from "@/assets/achadinhos-logo-circular.webp.asset.json";
 import { previewLogo, useEditorPreviewVersion } from "@/lib/editor-preview";
 
 export function StoreLogo({ className = "h-14 w-14" }: { className?: string }) {
