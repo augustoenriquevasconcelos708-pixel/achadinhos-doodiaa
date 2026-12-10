@@ -72,7 +72,7 @@ export function CheckoutPart1({ model }: { model: Model }) {
           <section className="mt-2 bg-background">
             <div className="flex items-center justify-between border-b border-muted px-4 py-3">
               <div className="flex items-center gap-2">
-                <StoreLogo className="size-8" />
+                <StoreLogo className="size-10" />
                 <span className="text-[13px] font-semibold">
                    Lar Achadinhos ({itemsLabel})
                 </span>
