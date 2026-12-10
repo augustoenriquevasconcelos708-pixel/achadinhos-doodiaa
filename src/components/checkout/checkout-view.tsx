@@ -15,6 +15,7 @@ if (placed && variant === "02" && !pago) {
       <PixTikTokScreen
         total={total}
         pixCode={pixCode}
+        pixImage={pixImage}
         pixAviso={pixAviso}
         copiado={pixCopiado}
         onCopy={copiarPix}

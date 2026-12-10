@@ -254,9 +254,9 @@ export function FieldLabel({ htmlFor, children }: { htmlFor: string; children: R
 
 const pad = (n: number) => String(n).padStart(2, "0");
 export function PixTikTokScreen({
-  total, pixCode, pixAviso, copiado, onCopy, orderId, items,
+  total, pixCode, pixImage, pixAviso, copiado, onCopy, orderId, items,
 }: {
-  total: number; pixCode: string | null; pixAviso: string | null; copiado: boolean;
+  total: number; pixCode: string | null; pixImage: string | null; pixAviso: string | null; copiado: boolean;
   onCopy: () => void; orderId: string | null;
   items: { id: string; title: string; quantity: number; price: number }[];
 }) {
@@ -314,6 +314,14 @@ export function PixTikTokScreen({
           </div>
           {pixCode ? (
             <>
+              <div className="mt-5 grid place-items-center">
+                {pixImage ? (
+                  <img src={pixImage} alt="QR Code do Pix para pagar o pedido" width={208} height={208} className="size-52 rounded-lg border border-border bg-background p-1.5" />
+                ) : (
+                  <div role="status" aria-label="Gerando o QR Code" className="size-52 animate-pulse rounded-lg bg-muted" />
+                )}
+                <p className="mt-3 text-center text-[13px] text-muted-foreground">Escaneie o QR Code no app do seu banco ou copie o código abaixo.</p>
+              </div>
               <p id="pix-copy-code" className="mt-5 overflow-x-auto whitespace-nowrap text-[22px] font-medium select-text">{pixCode}</p>
               <Button
                 type="button"
