@@ -62,3 +62,4 @@ Common findings:
 - Store editor saves upsert the `draft` and `published` rows, so a fresh database without those rows still saves.
 - Vantra sale notices are built only by `buildVantraPayload` and queued by `enqueueVantra` from the saved order (pending when the Pix is saved, paid in `confirmOrderPaid`, cancelled in `observePayment`); gateways only supply the charge ID and verified status, so a new gateway needs no Vantra code.
 - The Vantra tracker tag loads on every page except the panel and sign-in, and in-app links pass the current query string on, so ad parameters reach the checkout and the offers.
+- `confirmOrderPaid` saves the active tracking platform on the order when the payment is first confirmed; this database has no trigger for it, and delivery reads only that saved value.

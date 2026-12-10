@@ -59,3 +59,7 @@
 - [x] Vendas entram na fila da Vantra (pendente, paga, cancelada, reembolsada) a partir do pedido salvo; endereço de envio guardado como segredo; reenvio automático a cada 5 minutos.
 - [x] Qualquer produto principal é "front"; compra extra depois de um principal pago é "additional".
 - [ ] PIX de teste de ponta a ponta — aguardando uma plataforma de Pix configurada no painel e a publicação.
+
+# Rastreio
+- [x] Trackr BR ativo como plataforma de rastreio; endereço guardado como segredo; pedido pago guarda a plataforma ativa.
+- [ ] Conferir um pedido pago chegando no Trackr BR — aguardando plataforma de Pix configurada e publicação.

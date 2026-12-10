@@ -7,6 +7,15 @@ type AdminClient = Awaited<
 import { claimVerifiedPayment } from "./payment-confirmation.server";
 import { trackingEmailAction } from "./tracking-email-providers";
 
+/** The platform active at confirmation is saved on the order, so switching it later never reroutes old orders. */
+export async function snapshotTrackingProvider(client: AdminClient, orderId: string) {
+  try {
+    const { data } = await client.from("tracker_order_settings").select("active_provider").eq("id", "default").maybeSingle();
+    if (!data?.active_provider) return;
+    await client.from("pix_orders").update({ tracking_email_provider: data.active_provider }).eq("id", orderId).is("tracking_email_provider", null);
+  } catch { console.warn("Tracking platform not saved on the order"); }
+}
+
 export async function confirmOrderPaid(supabaseAdmin: AdminClient, orderId: string) {
   const verifiedAt = new Date().toISOString();
   // The affected row is the atomic claim, never a preceding read.
@@ -17,6 +26,7 @@ export async function confirmOrderPaid(supabaseAdmin: AdminClient, orderId: stri
       .eq("id",orderId).eq("status","pago").is("payment_verified_at",null);
     if (error) throw error;
   }
+  if (claimed) await snapshotTrackingProvider(supabaseAdmin, orderId);
   const digits = Array.from(crypto.getRandomValues(new Uint8Array(9)), n => n % 10).join("");
   await supabaseAdmin.from("pix_orders").update({ tracking_code: `LA${digits}BR` })
     .eq("id", orderId).eq("status", "pago").is("tracking_code", null);
