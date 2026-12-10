@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { useEffect, useState } from "react";
+import { PUBLISHED_SITE_URL } from "@/lib/site-url";
 
 /**
  * Garante que a loja rode sempre no domínio oficial.
@@ -18,10 +19,10 @@ import { useEffect, useState } from "react";
 
 export const CANONICAL_URL =
   (z.union([z.undefined(),z.string()]).parse(import.meta.env['VITE_CANONICAL_URL'])) ??
-  "https://esteiratkbr.lovable.app";
+  PUBLISHED_SITE_URL;
 
 /** Domínios próprios da loja (nunca redirecionar a partir deles). */
-export const OWN_HOSTS = ["creamys.online"];
+export const OWN_HOSTS: string[] = [];
 
 export function isOwnHost(hostname: string) {
   const extras = String(import.meta.env['VITE_EXTRA_HOSTS'] ?? "")

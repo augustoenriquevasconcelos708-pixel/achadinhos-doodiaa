@@ -115,14 +115,14 @@ function AdminOverview() {
 
   return (
     <div className="space-y-8">
-      <section className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-        <div>
+      <section className="flex flex-col gap-4">
+        <div className="min-w-0">
           <p className="text-[11px] font-bold uppercase text-brand">Desempenho da loja</p>
           <GatewaySwitcher />
           <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">Sua operação em um só lugar</h1>
           <p className="mt-1 text-[13px] text-muted-foreground">Vendas, visitantes e pontos de abandono atualizados automaticamente.</p>
         </div>
-        <div className="inline-flex w-full gap-1 overflow-x-auto rounded-lg border border-border bg-background p-1 sm:w-auto">
+        <div className="flex w-full flex-wrap gap-1 self-start rounded-lg border border-border bg-background p-1 sm:w-auto">
           {PERIODS.map((p) => (
             <button
               key={p.id}
@@ -283,7 +283,7 @@ function AdminOverview() {
                 <span className="relative flex size-2.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-50" /><span className="relative inline-flex size-2.5 rounded-full bg-success" /></span>
                 <h2 className="font-display text-lg font-bold">Pessoas online agora</h2>
               </div>
-              <p className="mt-1 text-[12px] text-muted-foreground">Atualiza a cada 8 segundos</p>
+              <p className="mt-1 text-[12px] text-muted-foreground">Atualiza a cada 30 segundos</p>
             </div>
             <p className="text-4xl font-bold tabular-nums">{online.length}</p>
           </div>

@@ -5,6 +5,7 @@ import { z } from "zod";
  * Roda somente no servidor: usa o token de acesso guardado nas configurações.
  */
 import { createHash } from "node:crypto";
+import { PUBLISHED_SITE_URL } from "./site-url";
 
 const ENDPOINT = "https://business-api.tiktok.com/open_api/v1.3/event/track/";
 
@@ -77,7 +78,7 @@ export async function sendPurchaseEvent(
           contents,
         },
         page: {
-          url: readText(customer["landing_url"] ?? "https://esteiratkbr.lovable.app/"),
+          url: readText(customer["landing_url"] ?? `${PUBLISHED_SITE_URL}/`),
         },
       },
     ],

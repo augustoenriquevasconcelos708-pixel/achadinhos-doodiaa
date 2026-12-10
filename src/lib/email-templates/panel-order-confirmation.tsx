@@ -63,7 +63,7 @@ export const template = {
     body: "Olá João Silva, Boa notícia! Seu pedido foi postado e já está a caminho.",
     trackingCode: "TRACK-AB12-CD34",
     buttonText: "Rastrear Pedido",
-    trackingUrl: "https://esteiratkbr.lovable.app/rastreio",
+    trackingUrl: "https://achadinhos-doodiaa.lovable.app/rastreio",
     signature: "Obrigado pela sua compra!",
     accent: "#ef4444",
   },

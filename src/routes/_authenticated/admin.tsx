@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
   BarChart3,
@@ -41,6 +41,16 @@ function AdminLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const access = useQuery({
+    queryKey: ["admin", "access"],
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("claim_admin");
+      if (error) throw error;
+      return data === true;
+    },
+  });
 
   const sair = async () => {
     await queryClient.cancelQueries();
@@ -140,7 +150,23 @@ function AdminLayout() {
           <div className="hidden items-center gap-2 text-[11px] text-muted-foreground sm:flex"><BarChart3 className="size-4" /> Operação em tempo real</div>
         </header>
         <main className={pathname === "/admin/catalogo" ? "mx-auto max-w-[1800px] px-3 py-4 sm:px-4 lg:px-5" : "mx-auto max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8"}>
-          <Outlet />
+          {access.isPending ? (
+            <p role="status" className="text-[13px] text-muted-foreground">Conferindo seu acesso…</p>
+          ) : access.error ? (
+            <div role="alert" className="admin-card mx-auto max-w-md space-y-3 p-6 text-center">
+              <p className="font-display text-lg font-bold">Não foi possível conferir seu acesso</p>
+              <p className="text-[13px] text-muted-foreground">Verifique sua conexão e tente de novo.</p>
+              <Button variant="outline" onClick={() => void access.refetch()}>Tentar novamente</Button>
+            </div>
+          ) : access.data ? (
+            <Outlet />
+          ) : (
+            <div role="alert" className="admin-card mx-auto max-w-md space-y-3 p-6 text-center">
+              <p className="font-display text-lg font-bold">Esta conta não tem acesso de administrador</p>
+              <p className="text-[13px] text-muted-foreground">O painel só abre para a conta administradora da loja. Saia e entre com ela, ou peça a liberação desta conta.</p>
+              <Button variant="outline" onClick={() => void sair()}>Sair e trocar de conta</Button>
+            </div>
+          )}
         </main>
       </div>
     </div>

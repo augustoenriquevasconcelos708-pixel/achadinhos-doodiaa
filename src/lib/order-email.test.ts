@@ -180,8 +180,8 @@ maybeSingle: async () => ({ data: table === "order_email_sends" ? { id: "log", o
   try {
     let props: Record<string, unknown> | undefined;
     await sendPaidOrderEmail(admin, order.id, async (_t, _to, options) => { props = options?.templateData; return { sent: true }; });
-    assert.equal(props?.["trackingUrl"], `https://esteiratkbr.lovable.app/api/public/email/click/${token}`);
-    assert.equal(props?.["openPixelUrl"], `https://esteiratkbr.lovable.app/api/public/email/open/${token}`);
+    assert.equal(props?.["trackingUrl"], `https://achadinhos-doodiaa.lovable.app/api/public/email/click/${token}`);
+    assert.equal(props?.["openPixelUrl"], `https://achadinhos-doodiaa.lovable.app/api/public/email/open/${token}`);
     assert.equal(updates.at(-1)?.["status"], "enviado");
   } finally {
     if (previous === undefined) delete process.env["LOVABLE_API_KEY"]; else process.env["LOVABLE_API_KEY"] = previous;

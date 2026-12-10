@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { useEffect, useRef, useState } from "react";
-import { EDITOR_MSG, EDITOR_PREVIEW_NAME } from "@/lib/editor-preview";
+import { EDITOR_MSG, EDITOR_PREVIEW_NAME, EDITOR_PREVIEW_SANDBOX } from "@/lib/editor-preview";
 import type { StoreContent } from "@/lib/store-editor-content";
 
 export type EditorTab = "loja" | "produtos" | "pagina" | "carrinho" | "checkout";
@@ -65,7 +65,7 @@ export function StorePreviewFrame({ content, tab, selectedProductId, editMode, d
   return (
     <div className="flex justify-center bg-muted/40 p-2">
       <iframe
-        sandbox="allow-scripts allow-forms"
+        sandbox={EDITOR_PREVIEW_SANDBOX}
         ref={frame}
         name={EDITOR_PREVIEW_NAME}
         src="/loja"

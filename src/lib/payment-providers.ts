@@ -48,14 +48,15 @@ export function kirvusMayCheck(createdAt: string, lastCheckedAt: string | null, 
   return !lastCheckedAt || now - new Date(lastCheckedAt).getTime() >= KIRVUS_CHECK_INTERVAL_MS;
 }
 
-const PUBLISHED_SITE = "https://esteiratkbr.lovable.app";
+import { PUBLISHED_SITE_URL } from "./site-url";
+
 /** Endereço público https para avisos de pagamento; ignora valores inválidos (ex.: placeholder após remix). */
 export function publicSiteUrl(raw: string | undefined): string {
   try {
     const url = new URL((raw ?? "").trim());
     if (url.protocol === "https:" && !/^(localhost|127\.|0\.0\.0\.0)/.test(url.hostname)) return url.origin;
   } catch { /* fallback */ }
-  return PUBLISHED_SITE;
+  return PUBLISHED_SITE_URL;
 }
 
 /** Plataformas exibidas no painel para ativar; as antigas seguem só para conferir pedidos já criados. */

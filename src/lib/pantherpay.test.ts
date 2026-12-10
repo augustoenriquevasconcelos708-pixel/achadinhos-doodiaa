@@ -100,7 +100,7 @@ it("PantherPay connection test is read-only and checks actual Pix permission", a
 it("PantherPay uses only its own credentials and preserves historical provider selection", async () => {
   assert.equal(pantherpayCredentialsFromRow({ provider: "korvex", public_key: "x", secret_key: "x", webhook_url: null }), null);
   assert.equal(protectedConfig("pantherpay", { secretKey: "fixture" }), null);
-  assert.equal(protectedConfig("pantherpay", { publicKey: "fixture", secretKey: "fixture" })?.webhook_url, "https://esteiratkbr.lovable.app/api/public/webhooks/pantherpay");
+  assert.equal(protectedConfig("pantherpay", { publicKey: "fixture", secretKey: "fixture" })?.webhook_url, "https://achadinhos-doodiaa.lovable.app/api/public/webhooks/pantherpay");
   assert.equal(existingPixResult({ id: "x", provider: "korvex", pix_qrcode: "old", pix_expires_at: null }, "pantherpay").real, false);
   let reads = 0;
   const row = { provider: "pantherpay", public_key: "pk", secret_key: "sk", webhook_url: null };

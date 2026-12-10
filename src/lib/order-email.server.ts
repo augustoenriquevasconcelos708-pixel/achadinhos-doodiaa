@@ -1,5 +1,6 @@
 import { orderEmailProps, selectOrderEmailModel } from "./order-email-model";
 import { emailTrackingToken } from "./email-tracking-access.server";
+import { PUBLISHED_SITE_URL } from "./site-url";
 import { sendTemplateEmail } from "./email-templates/send-email";
 import { emailClickUrl, emailOpenPixelUrl, finishEmailLog, openEmailLog, type EmailLogEntry } from "./order-email-log.server";
 
@@ -14,10 +15,10 @@ export async function loadOrderEmailModel(admin: AdminClient, itemIds: string[])
 
 export function siteOrigin() {
   try {
-    const url = new URL(process.env["PUBLIC_SITE_URL"] || "https://esteiratkbr.lovable.app");
+    const url = new URL(process.env["PUBLIC_SITE_URL"] || PUBLISHED_SITE_URL);
     if (url.protocol === "https:" && !url.username && !url.password) return url.origin;
   } catch { /* Use the published store if the configured URL is invalid. */ }
-  return "https://esteiratkbr.lovable.app";
+  return PUBLISHED_SITE_URL;
 }
 
 export async function sendPaidOrderEmail(

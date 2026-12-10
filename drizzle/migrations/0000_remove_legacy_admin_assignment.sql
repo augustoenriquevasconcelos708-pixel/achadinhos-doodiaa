@@ -1,0 +1,1 @@
+DROP FUNCTION IF EXISTS public.assign_store_admin() CASCADE;

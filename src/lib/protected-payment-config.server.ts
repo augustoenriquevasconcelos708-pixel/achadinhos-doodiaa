@@ -2,6 +2,7 @@ import type { Database } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { providerBases, providerNames } from "./payment-providers";
+import { PUBLISHED_SITE_URL } from "./site-url";
 type Keys = { publicKey?: string | undefined; secretKey?: string | undefined; webhookSecret?: string | undefined };
 export function protectedConfig(provider: string, keys: Keys) {
   if (provider !== "freepay" && provider !== "hidefy" && provider !== "kirvus" && provider !== "lulapay" && provider !== "paradise" && provider !== "korvex" && provider !== "pantherpay") return null;
@@ -9,7 +10,7 @@ export function protectedConfig(provider: string, keys: Keys) {
   if (!keys.secretKey || (needsPublicKey && !keys.publicKey) || (provider === "hidefy" && !keys.webhookSecret)) return null;
   return { provider, name: providerNames[provider], api_url: providerBases[provider], public_key: needsPublicKey ? (keys.publicKey ?? null) : null,
     secret_key: keys.secretKey, provider_config: provider === "hidefy" && keys.webhookSecret ? { webhook_secret: keys.webhookSecret } : {},
-    webhook_url: `https://esteiratkbr.lovable.app/api/public/webhooks/${provider}` };
+    webhook_url: `${PUBLISHED_SITE_URL}/api/public/webhooks/${provider}` };
 }
 export function getProtectedConfig(provider: string) {
   return protectedConfig(provider, provider === "kirvus" ? { publicKey: process.env['KIRVUS_PUBLIC_KEY'], secretKey: process.env['KIRVUS_SECRET_KEY'] } : provider === "korvex" ? { publicKey: process.env['KORVEX_PUBLIC_KEY'], secretKey: process.env['KORVEX_SECRET_KEY'] } : provider === "freepay" ? { publicKey: process.env['FREEPAY_PUBLIC_KEY'], secretKey: process.env['FREEPAY_SECRET_KEY'] }

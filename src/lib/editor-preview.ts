@@ -11,6 +11,8 @@ import { normalizeStoreContent, type StoreContent } from "@/lib/store-editor-con
  */
 export const EDITOR_PREVIEW_NAME = "store-editor-preview";
 export const EDITOR_MSG = "store-editor";
+/** The preview shows this store's own pages: it needs the editor's origin to load its scripts and receive the draft. */
+export const EDITOR_PREVIEW_SANDBOX = "allow-scripts allow-forms allow-same-origin";
 
 export function isEditorPreview(): boolean {
   if (typeof window === "undefined") return false;

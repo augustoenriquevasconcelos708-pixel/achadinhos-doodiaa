@@ -117,8 +117,8 @@ function Editor() {
         <button type="button" onClick={() => setMobileView("preview")} className={`flex-1 rounded-md px-3 py-2 text-sm font-semibold ${mobileView === "preview" ? "bg-primary text-primary-foreground" : ""}`}>Pré-visualização</button>
       </div>
 
-      <div className="mt-3 grid items-start gap-4 xl:grid-cols-[410px_minmax(0,1fr)]">
-        <aside className={`rounded-lg border border-border bg-background xl:sticky xl:top-24 xl:max-h-[calc(100vh-120px)] xl:overflow-y-auto ${mobileView === "preview" ? "hidden xl:block" : ""}`}>
+      <div className="mt-3 grid grid-cols-[minmax(0,1fr)] items-start gap-4 xl:grid-cols-[410px_minmax(0,1fr)]">
+        <aside className={`min-w-0 rounded-lg border border-border bg-background xl:sticky xl:top-24 xl:max-h-[calc(100vh-120px)] xl:overflow-y-auto ${mobileView === "preview" ? "hidden xl:block" : ""}`}>
           <nav className="sticky top-0 z-20 flex gap-1 overflow-x-auto border-b border-border bg-background px-2" aria-label="Seções do editor">
             {TABS.map((item) => <button type="button" key={item.id} onClick={() => setTab(item.id)} className={`whitespace-nowrap border-b-2 px-3 py-3 text-xs ${tab === item.id ? "border-brand font-bold text-foreground" : "border-transparent text-muted-foreground"}`}>{item.label}</button>)}
           </nav>
@@ -126,7 +126,7 @@ function Editor() {
             {!state ? <p role="status" className="text-sm text-muted-foreground">Carregando os dados reais da loja…</p> : <EditorFields content={draft} tab={tab} selectedProductId={selectedProductId} onSelectProduct={setSelectedProductId} onChange={setDraft} />}
           </div>
         </aside>
-        <section aria-label="Pré-visualização da loja" className={`overflow-hidden rounded-lg border border-border bg-background xl:sticky xl:top-24 xl:max-h-[calc(100vh-120px)] xl:overflow-y-auto ${mobileView === "editor" ? "hidden xl:block" : ""}`}>
+        <section aria-label="Pré-visualização da loja" className={`min-w-0 overflow-hidden rounded-lg border border-border bg-background xl:sticky xl:top-24 xl:max-h-[calc(100vh-120px)] xl:overflow-y-auto ${mobileView === "editor" ? "hidden xl:block" : ""}`}>
           <StorePreviewFrame content={draft} tab={tab} selectedProductId={selectedProductId || draft.products[0]?.id || ""} editMode={editMode} device={preview} onEdit={focusEditor} />
         </section>
       </div>

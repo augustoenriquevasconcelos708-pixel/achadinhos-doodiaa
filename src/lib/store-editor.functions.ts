@@ -47,8 +47,7 @@ export const saveStoreDraft = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
     const { error } = await context.supabase.from("store_config")
-      .update({ content: storeJson.parse(data.content), updated_at: new Date().toISOString(), updated_by: context.userId })
-      .eq("id", "draft");
+      .upsert({ id: "draft", content: storeJson.parse(data.content), updated_at: new Date().toISOString(), updated_by: context.userId });
     if (error) throw error;
     return { ok: true };
   });
@@ -71,8 +70,7 @@ export const publishStoreDraft = createServerFn({ method: "POST" })
       .insert({ version: next, content: storeJson.parse(content), note: "Publicação", created_by: context.userId });
     if (versionError) throw versionError;
     const { error: publishError } = await sb.from("store_config")
-      .update({ content: storeJson.parse(content), version: next, updated_at: new Date().toISOString(), updated_by: context.userId })
-      .eq("id", "published");
+      .upsert({ id: "published", content: storeJson.parse(content), version: next, updated_at: new Date().toISOString(), updated_by: context.userId });
     if (publishError) throw publishError;
     return { version: next };
   });
@@ -90,7 +88,7 @@ export const restoreStoreVersion = createServerFn({ method: "POST" })
     if (error) throw error;
     if (!version) throw new Error("Versão não encontrada.");
     const { error: updateError } = await context.supabase.from("store_config")
-      .update({ content: storeJson.parse(normalizeStoreContent(version.content)), updated_at: new Date().toISOString(), updated_by: context.userId }).eq("id", "draft");
+      .upsert({ id: "draft", content: storeJson.parse(normalizeStoreContent(version.content)), updated_at: new Date().toISOString(), updated_by: context.userId });
     if (updateError) throw updateError;
     return { ok: true };
   });

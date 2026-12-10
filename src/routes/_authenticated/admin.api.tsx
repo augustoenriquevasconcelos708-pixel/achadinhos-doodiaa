@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { getPaymentSettings, savePaymentSettings, selectPaymentProvider, testPaymentProvider } from "@/lib/payment-settings.functions";
 import { selectableProviders, providerNames, providerBases, parseProvider, providersWithPublicKey, type PaymentProvider } from "@/lib/payment-providers";
 import { products } from "@/data/products";
+import { PUBLISHED_SITE_URL } from "@/lib/site-url";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Circle, Radio, Save, ShieldCheck, Zap } from "lucide-react";
 export const Route = createFileRoute("/_authenticated/admin/api")({
@@ -46,7 +47,7 @@ function PaymentSettings() {
   const test = useMutation({ mutationFn: () => testFn({ data: { provider } }), onSuccess: setFeedback, onError: failed });
   const busy = config.isPending || loadedProvider !== provider || save.isPending || activate.isPending || test.isPending;
   const active = config.data?.activeProvider;
-  const [origin, setOrigin] = useState("https://esteiratkbr.lovable.app");
+  const [origin, setOrigin] = useState(PUBLISHED_SITE_URL);
   useEffect(() => { setOrigin(window.location.origin); }, []);
   const webhook = `${origin}/api/public/webhooks/${provider}`;
   return <div className="space-y-6">
@@ -67,7 +68,7 @@ function PaymentSettings() {
               onPointerEnter={() => { void qc.prefetchQuery({ queryKey: ["admin", "payment-settings", p], queryFn: () => getFn({ data: { provider: p } }), staleTime: 30_000 }); }}
               onFocus={() => { void qc.prefetchQuery({ queryKey: ["admin", "payment-settings", p], queryFn: () => getFn({ data: { provider: p } }), staleTime: 30_000 }); }}
               onClick={() => { if (p !== provider) { setProvider(p); setLoadedProvider(null); setSecret(""); setFeedback(null); } }}
-              className={`h-auto min-h-20 justify-between gap-3 px-4 py-4 ${provider === p ? "border-brand bg-brand/10" : ""}`}>
+              className={`h-auto min-h-20 flex-wrap justify-between gap-x-3 gap-y-1 whitespace-normal px-4 py-4 text-left ${provider === p ? "border-brand bg-brand/10" : ""}`}>
               <span className="flex items-center gap-2"><Zap className="size-4 shrink-0 text-brand"/>{providerNames[p]}</span>
               <span className={`flex items-center gap-1.5 text-xs ${enabled ? "text-success" : "text-muted-foreground"}`}>
                 <StatusIcon className="size-4 shrink-0"/>{config.isPending ? "Carregando..." : config.error ? "Indisponível" : enabled ? "Ativado" : "Desativado"}

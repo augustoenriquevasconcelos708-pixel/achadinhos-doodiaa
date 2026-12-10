@@ -61,7 +61,7 @@ export const template = {
     description: 'Seu pacote foi entregue à transportadora.',
     location: 'São Paulo, SP',
     trackingCode: 'BR123456789BR',
-    trackingUrl: 'https://esteiratkbr.lovable.app/rastreio',
+    trackingUrl: 'https://achadinhos-doodiaa.lovable.app/rastreio',
   },
 } satisfies TemplateEntry
 

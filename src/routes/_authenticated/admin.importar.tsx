@@ -44,7 +44,7 @@ function AdminImportar() {
 
   const download = () => {
     fetch(extensionAsset.url)
-      .then((r) => { if (!r.ok) throw new Error(`Falha no download (${r.status})`); return r.blob(); })
+      .then((r) => { if (!r.ok) throw new Error(r.status === 404 ? "O arquivo da extensão não veio junto na cópia desta loja. Envie o arquivo no chat para ele voltar a ficar disponível aqui." : `Falha no download (${r.status})`); return r.blob(); })
       .then((blob) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "clonador-extensao.zip"; a.click(); URL.revokeObjectURL(a.href); })
       .catch((e) => setMsg({ ok: false, text: e.message }));
   };

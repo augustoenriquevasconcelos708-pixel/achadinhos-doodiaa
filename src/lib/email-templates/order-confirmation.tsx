@@ -58,7 +58,7 @@ export const template = {
     orderId: 'A1B2C3D4',
     items: 'Esteira elétrica x1',
     total: 'R$ 105,40',
-    trackingUrl: 'https://esteiratkbr.lovable.app/rastreio',
+    trackingUrl: 'https://achadinhos-doodiaa.lovable.app/rastreio',
   },
 } satisfies TemplateEntry
 

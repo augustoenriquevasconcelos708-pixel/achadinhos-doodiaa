@@ -40,3 +40,16 @@
 - [x] Corrigir fotos das avaliações 3 e 4 da esteira.
 - [x] Alterar esteira para R$ 89,90 e conferir preço do pedido.
 - [x] Corrigir alinhamento e linha preta da faixa de preço; proteção na cor solicitada.
+
+# Auditoria do painel admin
+- [x] Liberar a conta do dono como administradora e remover a regra herdada que dava admin ao e-mail do dono antigo.
+- [x] Aviso claro no painel para contas sem permissão.
+- [x] Criar configurações iniciais que faltavam (plataforma de rastreio, rascunho e versão publicada do editor).
+- [x] Trocar o endereço da loja antiga pelo desta loja em avisos de pagamento, links de e-mail e salto para a loja oficial.
+- [x] Editor da loja: prévia ao vivo voltou a funcionar; salvar rascunho funciona; sem corte no celular.
+- [x] Visão geral: seletor de período sem corte; API: cartões sem texto vazando.
+- [ ] E-mails: o remetente ainda é o domínio da loja antiga (notify.suportiktkk.shop) — aguardando o domínio próprio do usuário.
+- [ ] Importar do TikTok: arquivo da extensão não veio na cópia (download 404) — aguardando o arquivo; chave de importação também não está configurada.
+- [ ] Editor da loja: "Publicar alterações" guarda a versão, mas a loja no ar não lê esse conteúdo — aguardando decisão do usuário.
+- [ ] Nenhuma plataforma de Pix, rastreio ou pixel tem chaves configuradas — aguardando credenciais do usuário.
+

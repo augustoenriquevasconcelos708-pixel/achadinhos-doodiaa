@@ -56,3 +56,7 @@ Common findings:
 - Large screens are split into a model hook, a thin view and numbered part components under `src/components/checkout/` and `src/components/store/product-detail/`; the route or page file only wires them, which keeps every file under the lint size limit without changing markup.
 - Read provider, storage and message payloads through `src/lib/payment-response.ts` helpers or tolerant Zod schemas (`.catch`/`safeParse`), never strict parses: real provider data varies and a rejected payload must not block a payment or a page.
 - Disable the active payment provider by passing an empty provider name to `select_payment_provider`; the function treats it as none, so no null cast is needed.
+- The store's published address lives only in `src/lib/site-url.ts`; payment notices, e-mail links and the official-host jump import it, so a copied store never points at another store's address.
+- The admin layout checks the admin role once and shows a no-access notice instead of the pages; every admin server function still checks the role itself.
+- The store editor preview iframe takes its sandbox from `EDITOR_PREVIEW_SANDBOX`: it shows this store's own pages and needs the editor's origin to load scripts and receive the draft.
+- Store editor saves upsert the `draft` and `published` rows, so a fresh database without those rows still saves.
