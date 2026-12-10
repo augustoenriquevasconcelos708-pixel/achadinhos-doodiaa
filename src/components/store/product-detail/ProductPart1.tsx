@@ -124,7 +124,7 @@ export function ProductPart1({ model }: { model: Model }) {
           <Button variant="ghost" aria-label="Oficial · 100% autêntico · Devoluções gratuitas" onClick={() => setProtectionOpen(true)} className="absolute inset-0 h-full w-full rounded-none hover:bg-transparent" />
           <div className="pointer-events-none absolute inset-0">
             {unitDiscount > 0 && <span className="absolute left-[2.8%] top-[20%] flex h-[34%] w-[12.8%] items-center justify-center text-[12px] font-extrabold leading-none text-deal-badge-foreground">-{unitDiscount}%</span>}
-            <span data-editor-field="product-price" data-editor-product={product.id} data-editor-label="preço" className="absolute left-[22%] top-[20%] flex h-[34%] items-center gap-1 whitespace-nowrap text-[18px] font-bold leading-none text-deal-foreground">{currency(unitPrice)}<Ticket className="h-5 w-5" /></span>
+            <span data-editor-field="product-price" data-editor-product={product.id} data-editor-label="preço" className="absolute left-[18%] top-[20%] flex h-[34%] items-center gap-1 whitespace-nowrap text-[18px] font-bold leading-none text-deal-foreground">{currency(unitPrice)}<Ticket className="h-5 w-5" /></span>
             {unitOriginal > unitPrice && <span className="absolute left-[3.6%] top-[69%] text-[11px] leading-none text-deal-muted line-through">{currency(unitOriginal)}</span>}
           </div>
         </div>
