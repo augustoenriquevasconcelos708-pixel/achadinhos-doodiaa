@@ -34,5 +34,9 @@
 
 - [x] Checkout da esteira: adicionar os quatro produtos do print e ajustar as ofertas em tamanho compacto, mantendo garantia e spinning.
 
-- [x] Esteira: trocar a foto da terceira avaliação pela imagem enviada.
+- [x] Esteira: imagem enviada na quarta avaliação, mantendo a terceira foto original (pedido corrigido).
 - [x] Aplicar o visual compacto dos adicionais da esteira aos demais produtos, sem alterar ofertas ou preços.
+
+- [x] Corrigir fotos das avaliações 3 e 4 da esteira.
+- [x] Alterar esteira para R$ 89,90 e conferir preço do pedido.
+- [x] Corrigir alinhamento e linha preta da faixa de preço; proteção na cor solicitada.

@@ -182,7 +182,7 @@
   --teal-banner-border: oklch(0.795 0.062 183);
   --protect-bg: oklch(0.982 0.01 85);
   --protect-border: oklch(0.895 0.028 85);
-  --protect-fg: oklch(0.451 0.08 85);
+  --protect-fg: oklch(0.4845628745 0.109578192 59.34580625);
   --coupon-bg: var(--brand-soft);
   --coupon-fg: var(--brand-soft-foreground);
   --band-cream: #fae7d0;

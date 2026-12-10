@@ -4,7 +4,7 @@ import { products, getProduct, getCatalogItem } from "./products";
 import { referenceProducts } from "./reference-products";
 
 describe("catálogo completo da referência", () => {
-  const prices = [["ref-20449", 77.9], ["ref-20450", 77.9], ["ref-20453", 47.2], ["ref-20454", 77.9], ["ref-20455", 83.9]] as const;
+  const prices = [["ref-20449", 77.9], ["ref-20450", 77.9], ["ref-20453", 47.2], ["ref-20454", 77.9], ["ref-20455", 89.9]] as const;
   it("inclui os cinco produtos originais o frigobar e o projetor sem duplicar", () => {
     assert.equal(products.length, 7);
     assert.equal(new Set(products.map((item) => item.id)).size, 7);

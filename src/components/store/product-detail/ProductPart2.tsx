@@ -21,8 +21,8 @@ export function ProductPart2({ model }: { model: Model }) {
             className="flex w-full items-center gap-1.5 text-left"
             onClick={() => setProtectionOpen(true)}
           >
-            <Shield className="h-4 w-4 shrink-0 text-star" />
-            <span className="text-sm font-bold text-star">Proteção do cliente</span>
+            <Shield className="h-4 w-4 shrink-0 text-protect-fg" />
+            <span className="text-sm font-bold text-protect-fg">Proteção do cliente</span>
             <ChevronRight className="ml-auto h-4 w-4 text-muted-foreground" />
           </button>
           <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 text-[11px] text-muted-foreground">
@@ -33,7 +33,7 @@ export function ProductPart2({ model }: { model: Model }) {
               "Se o seu pedido não for enviado no prazo",
             ].map((t) => (
               <li key={t} className="flex gap-1">
-                <span className="text-star">✓</span>
+                <span className="text-protect-fg">✓</span>
                 <span>{t}</span>
               </li>
             ))}
