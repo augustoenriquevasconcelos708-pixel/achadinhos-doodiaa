@@ -338,7 +338,7 @@ export const referenceProductsPart1: Product[] = [
     },
     "moreFromStore": [],
     "description": [
-      "Os pedidos serão faturados no momento do envio! Visite nossa loja TOYACORP. Temos depósito próprio no Brasil e enviamos pelo Mercado Livre, produtos podem chegar até você em 1-2 dias, Você pode ver a data aproximada de entrega na imagem do caminhão abaixo do preço no canto superior direito. A data estimada de entrega é calculada diretamente pelo Mercado Livre. Aguardando sua compra.",
+      "Os pedidos serão faturados no momento do envio! Visite nossa loja TOYACORP. Temos depósito próprio no Brasil e enviamos pelo TikTok Shop, produtos podem chegar até você em 1-2 dias, Você pode ver a data aproximada de entrega na imagem do caminhão abaixo do preço no canto superior direito. A data estimada de entrega é calculada diretamente pelo TikTok Shop. Aguardando sua compra.",
       "A Esteira Ergométrica HEROI TY068 e a escolha perfeita para quem deseja manter a forma sem sair de casa. Com design compacto e dobrável, ela se adapta facilmente a ambientes com espaço limitado, proporcionando praticidade no armazenamento.",
       "Características Principais:",
       "Motor Elétrico de 1,25 HP: Garante desempenho estável e silencioso durante os exercícios.",
