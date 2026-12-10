@@ -5,6 +5,7 @@ import pixLogo from "@/assets/pix-logo/pix-simbolo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { SHIPPING_OPTIONS } from "./checkout-shared";
 import type { useCheckoutModel } from "./checkout-model";
+import { TreadmillOrderBumps } from "./TreadmillOrderBumps";
 type Model = ReturnType<typeof useCheckoutModel>;
 export function CheckoutPart2({ model }: { model: Model }) {
   const { pixAviso, items, passo, removeItem, shippingLoading, shipping, setShipping, checkoutOffers, addOrderItem, setCardModal, setInfoOpen } = model;
@@ -66,7 +67,7 @@ export function CheckoutPart2({ model }: { model: Model }) {
               </div>
              </section>
 
-          {checkoutOffers.length > 0 && <section className="mt-2 space-y-2 bg-background px-4 py-3">
+          {checkoutOffers.some((offer) => offer.onlyForProductId === "ref-20455") ? <TreadmillOrderBumps model={model} /> : checkoutOffers.length > 0 && <section className="mt-2 space-y-2 bg-background px-4 py-3">
             <h2 className="sr-only">Acho que você vai gostar destas ofertas ;)</h2>
             {checkoutOffers.map((offer) => {
               const inCart = items.some((item) => item.id === offer.id);

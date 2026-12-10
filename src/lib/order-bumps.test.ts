@@ -53,9 +53,9 @@ describe("order bumps do checkout", () => {
   });
 
   it("não oferece novamente o produto principal, mas mantém um bump adicionado visível", () => {
-    assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }]).length, 4);
+    assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }]).length, 6);
     assert.deepEqual(orderBumpsForItems([{ id: "ref-20450-0" }]).map(item => item.productId), ["garantia-estendida-12-meses", "ref-frigobar-mondial-73l", "ref-20449"]);
-    assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }, { id: "order-bump-ref-20450" }]).length, 4);
+    assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }, { id: "order-bump-ref-20450" }]).length, 6);
   });
 
   it("não oferece o frigobar quando ele já é o item principal, em qualquer cor", () => {
@@ -67,7 +67,27 @@ describe("order bumps do checkout", () => {
   });
 
   it("abre a lista com a garantia e a arte enviada", () => {
-    assert.equal(orderBumps[0]?.id, "order-bump-garantia-estendida-12-meses");
-    assert.match(orderBumps[0]?.image ?? "", /^\/__l5e\/assets-v1\/[\w-]+\/garantia-estendida-12-meses-selo\.webp$/);
+    const generalOffers = orderBumps.filter(item => !item.onlyForProductId);
+    assert.equal(generalOffers[0]?.id, "order-bump-garantia-estendida-12-meses");
+    assert.match(generalOffers[0]?.image ?? "", /^\/__l5e\/assets-v1\/[\w-]+\/garantia-estendida-12-meses-selo\.webp$/);
+  });
+  it("oferece os quatro acessórios do print com os mesmos preços para a esteira", () => {
+    for (const id of ["ref-20455", "ref-20455-0"]) {
+      const offers = orderBumpsForItems([{ id }]);
+      assert.deepEqual(offers.slice(0, 4).map(({ price, originalPrice }) => ({ price, originalPrice })), [
+        { price: 79.9, originalPrice: 129.9 }, { price: 39.9, originalPrice: 69.9 },
+        { price: 34.9, originalPrice: 59.9 }, { price: 24.9, originalPrice: 39.9 },
+      ]);
+      assert.deepEqual(offers.slice(4).map(item => item.productId), ["garantia-estendida-12-meses", "ref-20450"]);
+    }
+  });
+  it("cobra os preços do print e restringe os acessórios à compra da esteira", () => {
+    const accessories = orderBumps.filter(item => item.onlyForProductId === "ref-20455");
+    const validated = validatePaymentItems([{ id: "ref-20455-0", quantity: 1 }, ...accessories.map(item => ({ id: item.id, quantity: 1 }))]);
+    assert.deepEqual(validated.slice(1).map(item => item.price), [79.9, 39.9, 34.9, 24.9]);
+    for (const accessory of accessories) {
+      assert.throws(() => validatePaymentItems([{ id: accessory.id, quantity: 1 }]));
+      assert.equal(orderBumpsForItems([{ id: "ref-20450-0" }]).some(item => item.id === accessory.id), false);
+    }
   });
 });
