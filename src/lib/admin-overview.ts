@@ -100,7 +100,15 @@ export function computeAdminOverview(input: { visitas: SessionRow[]; acoes: Even
   const presell = presellJourney(visitas, acoes, Date.parse(until));
   const cohortCount = (values: Set<string>) => [...values].filter(id => presell.arrived.has(id)).length;
   const base = presell.entered.size;
-  const funil = [
+  // Without pre-sell traffic the cohort is every visitor; otherwise every step below would read zero.
+  const funil = base === 0 ? [
+    { label: "Visitaram a loja", value: total, base: total, branch: false },
+    { label: "Viram o produto", value: reached(["OfferView", "ViewContent"]).size, base: total, branch: false },
+    { label: "Foram ao carrinho", value: reached(["AddToCart"]).size, base: total, branch: false },
+    { label: "Chegaram ao checkout", value: chegouCheckout, base: total, branch: false },
+    { label: "Geraram Pix", value: generatedVisitors.size, base: total, branch: false },
+    { label: "Realizaram o pagamento", value: paidVisitors.size, base: total, branch: false },
+  ] : [
     { label: "Entraram na pré-sell", value: base, base, branch: false },
     { label: "Interagiram com a verificação", value: presell.started.size, base, branch: false },
     { label: "Erraram o cupom", value: presell.couponErrors.size, base, branch: true, note: `${presell.couponRecovered.size} acertaram depois · ${presell.couponErrors.size - presell.couponRecovered.size} ainda não acertaram` },
@@ -266,8 +274,10 @@ export function computeAdminOverview(input: { visitas: SessionRow[]; acoes: Even
     PlaceAnOrder: "Fizeram o pedido (Pix gerado)",
     CompletePayment: "Pagaram",
   };
+  // Orders and payments are confirmed on the server, so these two come from the saved orders, not browser events.
+  const fromOrders: Record<string, number> = { PlaceAnOrder: generatedVisitors.size, CompletePayment: paidVisitors.size };
   const acoesLista = Object.keys(ACAO_LABEL)
-    .map((name) => ({ name, label: ACAO_LABEL[name] ?? name, value: acaoMap.get(name)?.size ?? 0 }))
+    .map((name) => ({ name, label: ACAO_LABEL[name] ?? name, value: Math.max(acaoMap.get(name)?.size ?? 0, fromOrders[name] ?? 0) }))
     .filter((a) => a.value > 0 || ["ViewContent", "AddToCart", "InitiateCheckout", "PlaceAnOrder"].includes(a.name));
 
   // Passo a passo do checkout: onde cada pessoa parou, campo por campo.

@@ -63,3 +63,9 @@
 # Rastreio
 - [x] Trackr BR ativo como plataforma de rastreio; endereço guardado como segredo; pedido pago guarda a plataforma ativa.
 - [ ] Conferir um pedido pago chegando no Trackr BR — aguardando plataforma de Pix configurada e publicação.
+
+# Segunda auditoria do painel admin
+- [x] Pessoas online agora: as visitas ativas voltaram a ser gravadas (a lista ficava sempre vazia) e a etapa "Na tela do Pix" passou a contar.
+- [x] Caminho até a compra: sem tráfego de pré-sell, conta todos os visitantes em vez de mostrar zeros; "Fizeram o pedido" e "Pagaram" vêm dos pedidos salvos.
+- [x] Últimos Pix gerados: situação "Aguardando pagamento" em vez de "pending".
+- [x] API de pagamentos abre no gateway ativo; aviso de pagamento e endereço da extensão mostram sempre o endereço publicado.

@@ -8,6 +8,13 @@
       "when": 1796937703260,
       "tag": "0000_remove_legacy_admin_assignment",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797189648882,
+      "tag": "0001_fix_track_visit_presence",
+      "breakpoints": true
     }
   ]
 }

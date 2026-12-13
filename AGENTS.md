@@ -63,3 +63,6 @@ Common findings:
 - Vantra sale notices are built only by `buildVantraPayload` and queued by `enqueueVantra` from the saved order (pending when the Pix is saved, paid in `confirmOrderPaid`, cancelled in `observePayment`); gateways only supply the charge ID and verified status, so a new gateway needs no Vantra code.
 - The Vantra tracker tag loads on every page except the panel and sign-in, and in-app links pass the current query string on, so ad parameters reach the checkout and the offers.
 - `confirmOrderPaid` saves the active tracking platform on the order when the payment is first confirmed; this database has no trigger for it, and delivery reads only that saved value.
+- `track_visit` is the only writer of `presence` (the panel's online count) and ranks the payment stage highest.
+- The funnel in `admin-overview.ts` uses the pre-sell cohort only when someone entered a pre-sell; otherwise every visitor. Order and payment counts come from saved orders, never browser events.
+- Admin screens show outside-service addresses from `PUBLISHED_SITE_URL`, never `window.location`, so the editor preview's address is never copied.

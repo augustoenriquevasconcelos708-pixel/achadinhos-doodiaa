@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Download, ExternalLink, Import, Puzzle, Trash2 } from "lucide-react";
 import { deleteClonedProduct, importClonedProduct, listClonedProducts } from "@/lib/clone-import.functions";
 import extensionAsset from "@/assets/clonador-extensao.zip.asset.json";
+import { PUBLISHED_SITE_URL } from "@/lib/site-url";
 
 export const Route = createFileRoute("/_authenticated/admin/importar")({
   head: () => ({ meta: [
@@ -19,8 +20,6 @@ export const Route = createFileRoute("/_authenticated/admin/importar")({
   component: AdminImportar,
 });
 
-const PUBLISHED_URL = "";
-
 function AdminImportar() {
   const qc = useQueryClient();
   const importFn = useServerFn(importClonedProduct);
@@ -28,8 +27,8 @@ function AdminImportar() {
   const deleteFn = useServerFn(deleteClonedProduct);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const [origin, setOrigin] = useState(PUBLISHED_URL);
-  useEffect(() => { setOrigin(window.location.origin); }, []);
+  // The extension must point at the published store, never the editor preview.
+  const origin = PUBLISHED_SITE_URL;
 
   const list = useQuery({ queryKey: ["admin", "cloned"], staleTime: 15_000, queryFn: () => listFn() });
   const save = useMutation({

@@ -345,7 +345,7 @@ function AdminOverview() {
           <div className="mt-4 space-y-5">
             <div>
               <h3 className="font-display text-sm font-bold">Caminho até a compra</h3>
-              <p className="mt-1 text-[12px] text-muted-foreground">Conclusão entre quem iniciou: {pct(ov.presellCompleted, ov.presellStarted)} · {Math.max(base - ov.presellCompleted - ov.presellAbandoned, 0)} em acompanhamento</p>
+              <p className="mt-1 text-[12px] text-muted-foreground">{base > 0 ? `Conclusão entre quem iniciou: ${pct(ov.presellCompleted, ov.presellStarted)} · ${Math.max(base - ov.presellCompleted - ov.presellAbandoned, 0)} em acompanhamento` : "Visitantes diferentes que chegaram a cada etapa"}</p>
               <div className="mt-2 space-y-2">
                 {funil.map((step, i) => {
                   const anterior = funil.slice(0, i).filter(s => !s.branch).at(-1)?.value ?? step.value;
@@ -537,7 +537,7 @@ function AdminOverview() {
                             : "bg-muted text-muted-foreground"
                         }`}
                       >
-                        {order.status === "pago" && order.payment_verified_at ? "Pago confirmado" : order.status === "pago" ? "Pago histórico sem verificação" : order.status === "gerado" ? "Pix gerado" : order.status}
+                        {order.status === "pago" && order.payment_verified_at ? "Pago confirmado" : order.status === "pago" ? "Pago histórico sem verificação" : order.status === "gerado" || order.status === "pending" ? "Aguardando pagamento" : order.status}
                       </span>
                     </td>
                     <td className="px-3 py-2"><PaymentReceiptLink orderId={order.id} /></td>

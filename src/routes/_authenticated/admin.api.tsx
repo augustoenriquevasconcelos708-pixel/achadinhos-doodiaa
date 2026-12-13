@@ -47,9 +47,15 @@ function PaymentSettings() {
   const test = useMutation({ mutationFn: () => testFn({ data: { provider } }), onSuccess: setFeedback, onError: failed });
   const busy = config.isPending || loadedProvider !== provider || save.isPending || activate.isPending || test.isPending;
   const active = config.data?.activeProvider;
-  const [origin, setOrigin] = useState(PUBLISHED_SITE_URL);
-  useEffect(() => { setOrigin(window.location.origin); }, []);
-  const webhook = `${origin}/api/public/webhooks/${provider}`;
+  // Open on the gateway in use, until the admin picks another one.
+  const [picked, setPicked] = useState(false);
+  useEffect(() => {
+    if (picked || !active) return;
+    const current = parseProvider(active);
+    if (current !== provider && selectableProviders.includes(current)) { setProvider(current); setLoadedProvider(null); }
+  }, [active, picked, provider]);
+  // Gateways must call the published store, never the editor preview.
+  const webhook = `${PUBLISHED_SITE_URL}/api/public/webhooks/${provider}`;
   return <div className="space-y-6">
     <section>
       <p className="text-xs font-bold uppercase text-brand">Integração financeira</p>
@@ -67,7 +73,7 @@ function PaymentSettings() {
               disabled={save.isPending || activate.isPending || test.isPending}
               onPointerEnter={() => { void qc.prefetchQuery({ queryKey: ["admin", "payment-settings", p], queryFn: () => getFn({ data: { provider: p } }), staleTime: 30_000 }); }}
               onFocus={() => { void qc.prefetchQuery({ queryKey: ["admin", "payment-settings", p], queryFn: () => getFn({ data: { provider: p } }), staleTime: 30_000 }); }}
-              onClick={() => { if (p !== provider) { setProvider(p); setLoadedProvider(null); setSecret(""); setFeedback(null); } }}
+              onClick={() => { setPicked(true); if (p !== provider) { setProvider(p); setLoadedProvider(null); setSecret(""); setFeedback(null); } }}
               className={`h-auto min-h-20 flex-wrap justify-between gap-x-3 gap-y-1 whitespace-normal px-4 py-4 text-left ${provider === p ? "border-brand bg-brand/10" : ""}`}>
               <span className="flex items-center gap-2"><Zap className="size-4 shrink-0 text-brand"/>{providerNames[p]}</span>
               <span className={`flex items-center gap-1.5 text-xs ${enabled ? "text-success" : "text-muted-foreground"}`}>
